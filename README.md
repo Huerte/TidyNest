@@ -14,9 +14,9 @@
 <p align="center"><img src="docs/images/hero.png" alt="TidyNest on a Windows PC and an Android phone" width="860"></p>
 
 <p align="center">
-  <a href="https://github.com/Huerte/TidyNest/releases/latest/download/TidyNest-Setup.exe"><b>Download for Windows</b></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/Huerte/TidyNest/releases/latest/download/TidyNest.apk"><b>Download for Android</b></a>
+  <a href="https://github.com/Huerte/TidyNest/releases/latest/download/TidyNest-Setup.exe"><img alt="Download for Windows" src="docs/images/badge-windows.svg" width="210" height="56"></a>
+  &nbsp;
+  <a href="https://github.com/Huerte/TidyNest/releases/latest/download/TidyNest.apk"><img alt="Download for Android" src="docs/images/badge-android.svg" width="210" height="56"></a>
   <br/><br/>
   <a href="docs/features.md">See the features</a>
   &nbsp;·&nbsp;

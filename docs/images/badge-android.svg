@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="56" viewBox="0 0 210 56">
+  <rect x="0.5" y="0.5" width="209" height="55" rx="8" fill="#16181d" stroke="#30363d"/>
+  <g fill="#e6edf3">
+    <path d="M20 26 A7.5 7.5 0 0 1 35 26 Z"/>
+    <rect x="22" y="28" width="11" height="10" rx="1.5"/>
+    <rect x="14" y="28" width="3" height="10" rx="1.5"/>
+    <rect x="36" y="28" width="3" height="10" rx="1.5"/>
+    <rect x="22" y="39" width="3" height="6" rx="1.5"/>
+    <rect x="30" y="39" width="3" height="6" rx="1.5"/>
+  </g>
+  <path d="M22 17 L24 14 M33 17 L31 14" stroke="#e6edf3" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="24.5" cy="22" r="1.2" fill="#16181d"/>
+  <circle cx="30.5" cy="22" r="1.2" fill="#16181d"/>
+  <text x="50" y="23" font-family="Segoe UI, Arial, sans-serif" font-size="9" letter-spacing="0.8" fill="#8b949e">DOWNLOAD FOR</text>
+  <text x="50" y="41" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#e6edf3">Android</text>
+</svg>

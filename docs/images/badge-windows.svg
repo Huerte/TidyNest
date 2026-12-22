@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="56" viewBox="0 0 210 56">
+  <rect x="0.5" y="0.5" width="209" height="55" rx="8" fill="#16181d" stroke="#30363d"/>
+  <g fill="#e6edf3">
+    <rect x="18" y="17" width="9" height="9"/>
+    <rect x="29" y="17" width="9" height="9"/>
+    <rect x="18" y="28" width="9" height="9"/>
+    <rect x="29" y="28" width="9" height="9"/>
+  </g>
+  <text x="50" y="23" font-family="Segoe UI, Arial, sans-serif" font-size="9" letter-spacing="0.8" fill="#8b949e">DOWNLOAD FOR</text>
+  <text x="50" y="41" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#e6edf3">Windows</text>
+</svg>
