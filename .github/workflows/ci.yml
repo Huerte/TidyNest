@@ -56,9 +56,11 @@ jobs:
           java-version: "21"
       - uses: Swatinem/rust-cache@v2
       - run: rustup target add aarch64-linux-android
+      # Gradle calls "cargo tauri" while building, so npx alone is not enough.
+      - run: cargo install tauri-cli --version "^2" --locked
       - name: The phone app builds
         working-directory: app
         run: |
           chmod +x gen/android/gradlew
           export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
-          npx --yes "@tauri-apps/cli@2" android build --debug --apk --target aarch64 -- --locked
+          cargo tauri android build --debug --apk --target aarch64 -- --locked

@@ -57,10 +57,10 @@ npx "@tauri-apps/cli@2" build
 
 ## The Android app
 
-You also need Android Studio with the NDK, and `rustup target add aarch64-linux-android armv7-linux-androideabi`. Set `ANDROID_HOME`, `NDK_HOME` and `JAVA_HOME`, then, in `app`:
+You also need Android Studio with the NDK, and `rustup target add aarch64-linux-android armv7-linux-androideabi` and `cargo install tauri-cli --version "^2" --locked`. Set `ANDROID_HOME`, `NDK_HOME` and `JAVA_HOME`, then, in `app`:
 
 ```powershell
-npx "@tauri-apps/cli@2" android build --apk --target aarch64 armv7
+cargo tauri android build --apk --target aarch64 armv7
 ```
 
 To sign with your own key, create `app/gen/android/keystore.properties` with `storeFile`, `keyAlias` and `password`. It is ignored by git. Without it the build is signed with the debug key.

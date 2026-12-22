@@ -84,6 +84,8 @@ jobs:
       - name: Rust for phones
         run: rustup target add aarch64-linux-android armv7-linux-androideabi
 
+      # Gradle calls "cargo tauri" while building, so npx alone is not enough.
+      - run: cargo install tauri-cli --version "^2" --locked
       - name: The release key
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -102,7 +104,7 @@ jobs:
         run: |
           chmod +x gen/android/gradlew
           export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
-          npx --yes "@tauri-apps/cli@2" android build --apk --target aarch64 armv7 -- --locked
+          cargo tauri android build --apk --target aarch64 armv7 -- --locked
           mkdir -p ../dist
           cp gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk ../dist/TidyNest.apk
 
