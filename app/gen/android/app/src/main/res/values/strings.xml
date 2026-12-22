@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">"TidyNest"</string>
+    <string name="main_activity_title">"TidyNest"</string>
+    <string name="cache_helper">Presses “Clear cache” in Settings for the apps you ticked in TidyNest. It is used only in Settings, only when you start it, and it reads or sends nothing else.</string>
+</resources>

@@ -1,0 +1,2 @@
+# The Android build on GitHub runs this on Linux.
+app/gen/android/gradlew text eol=lf

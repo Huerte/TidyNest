@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The page's own background (bg in style.css), shown while the app opens. -->
+    <color name="page">#202020</color>
+</resources>

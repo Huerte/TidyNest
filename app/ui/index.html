@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TidyNest</title>
+<script src="js/early.js"></script>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="brand"><img src="logo.svg" alt="">TidyNest</div>
+  <button data-go="home"><i data-icon="home"></i>Home</button>
+  <button data-go="tidy"><i data-icon="sort"></i>Tidy</button>
+  <button data-go="find"><i data-icon="search"></i>Find</button>
+  <button data-go="clean"><i data-icon="broom"></i>Clean</button>
+  <button class="last desktop" data-link="coffee"><i data-icon="coffee"></i>Buy me a coffee</button>
+  <button class="desktop" data-go="settings"><i data-icon="settings"></i>Settings</button>
+</nav>
+
+<main id="home">
+  <h1 data-device="Your phone">Your PC</h1>
+  <p id="pc-free" class="lead"></p>
+  <p id="freed" class="lead" hidden></p>
+  <div id="reading"></div>
+  <div id="map" class="bar"></div>
+  <div id="tiles" class="legend"></div>
+  <div id="biggest" hidden></div>
+
+  <h2>Get space back</h2>
+  <div class="menu">
+    <button data-go="clean"><i data-icon="broom"></i><span class="grow"><b>Remove junk</b><small>Cache, leftovers, old downloads and copies</small></span><i data-icon="next"></i></button>
+    <button data-go="zip"><i data-icon="archive"></i><span class="grow"><b>Zip and unzip</b><small>Open a zip file, or pack old things to save space</small></span><i data-icon="next"></i></button>
+    <button data-go="tidy"><i data-icon="sort"></i><span class="grow"><b>Sort a messy folder</b><small>Puts files into named folders. You can undo it.</small></span><i data-icon="next"></i></button>
+  </div>
+
+  <h2>Cleaned by you</h2>
+  <div id="you"></div>
+</main>
+
+<main id="tidy" hidden><div id="tidy-body"></div></main>
+
+<main id="find" hidden>
+  <h1>Find a file</h1>
+  <div class="searchbox"><i data-icon="search"></i><input id="box" type="search" placeholder="Type part of the name" aria-label="Type part of the name" autocomplete="off" spellcheck="false"></div>
+  <div id="kinds" class="chips" role="group" aria-label="Kind of file"></div>
+  <div class="filters">
+    <label>In <select id="where"><option value="">Everywhere</option><option>Downloads</option><option>Desktop</option><option>Documents</option><option>Pictures</option><option>Videos</option><option>Music</option></select></label>
+    <label>Changed <select id="when"><option value="0">Any time</option><option value="1">Today</option><option value="7">This week</option><option value="31">This month</option></select></label>
+    <span id="status" class="dim"></span>
+    <button id="rescan" class="icon-button" aria-label="Look again" title="Look again"><i data-icon="refresh"></i></button>
+  </div>
+  <div id="results"></div>
+</main>
+
+<main id="clean" hidden><div id="clean-body"></div></main>
+
+<main id="zip" hidden><div id="zip-body"></div></main>
+
+<main id="settings" hidden>
+  <h1 data-device="Menu">Settings</h1>
+  <fieldset id="text-size"><legend>Text size</legend>
+    <div class="choices">
+      <label><input type="radio" name="size" value="16"><span>Normal</span></label>
+      <label><input type="radio" name="size" value="18"><span>Large</span></label>
+      <label><input type="radio" name="size" value="21"><span>Extra large</span></label>
+    </div>
+  </fieldset>
+  <fieldset id="theme"><legend>Colours</legend>
+    <div class="choices">
+      <label><input type="radio" name="theme" value="auto"><span data-device="Same as phone">Same as Windows</span></label>
+      <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+    </div>
+  </fieldset>
+  <h2 class="desktop">Keyboard</h2>
+  <p class="desktop">Press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> anywhere in Windows to find a file.</p>
+  <h2>More</h2>
+  <div class="menu">
+    <button data-link="github"><i data-icon="github"></i><span class="grow"><b>GitHub</b><small>See the project or report a problem</small></span><i data-icon="next"></i></button>
+  </div>
+  <p class="dim version">TidyNest <span id="version"></span>. Free, with no ads and no account.</p>
+</main>
+
+
+<div id="drop" hidden><span id="drop-text"></span></div>
+<div id="tip" role="tooltip" hidden></div>
+<div id="busy" role="status" hidden><span class="spinner small"></span><span id="busy-text"></span></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="confirm"></dialog>
+</body>
+</html>

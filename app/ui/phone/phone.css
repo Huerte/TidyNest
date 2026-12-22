@@ -1,0 +1,41 @@
+/* Loaded on a phone only, by setup.js, after style.css. */
+html.phone .legend .more { justify-self: stretch; }
+/* ---------- Choosing files on a phone ---------- */
+#picker { width: min(32rem, 94vw); height: 85vh; padding: 1rem; }
+#picker[open] { display: flex; flex-direction: column; }
+#picker .list { flex: 1; overflow-y: auto; }
+#picker .row { width: 100%; min-height: 3rem; text-align: left; }
+#picker .buttons { margin-top: .8rem; }
+/* A phone keeps four tabs at the bottom; the coffee cup and Settings sit in Home's corner. */
+html.phone #home { position: relative; }
+html.phone .corner { display: flex; position: absolute; top: .5rem; right: .25rem; }
+html.phone .corner button { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 4px; font-size: 1.25rem; }
+/* ---------- Phone ---------- */
+html.phone body { flex-direction: column; height: 100dvh; -webkit-tap-highlight-color: transparent; }
+html.phone nav { background: var(--bg); order: 2; width: auto; flex-direction: row; gap: 0; padding: .2rem; border-right: 0; border-top: 1px solid var(--line); overflow: visible; }
+html.phone nav .brand { display: none; }
+html.phone nav button { flex: 1; min-width: 0; min-height: 3.5rem; flex-direction: column; justify-content: center; gap: .15rem; padding: .25rem 0; font-size: .75rem; text-align: center; }
+html.phone nav .last { margin-top: 0; }
+html.phone main { padding: 1rem 1rem 1.5rem; }
+html.phone .button, html.phone select { min-height: 3rem; }
+html.phone input[type="checkbox"] { width: 1.5rem; height: 1.5rem; }
+html.phone .row, html.phone .legend button { min-height: 3rem; }
+html.phone .foot { bottom: -1.5rem; margin-bottom: -1.5rem; flex-wrap: wrap; }
+html.phone .split { grid-template-columns: 1fr; }
+html.phone .group .list { padding-left: 0; }
+html.phone #status { margin-left: 0; }
+html.phone .filters { display: grid; grid-template-columns: 1fr auto; gap: .6rem; }
+html.phone .filters label { grid-column: 1 / -1; display: grid; grid-template-columns: 5rem 1fr; }
+html.phone .empty { padding-inline: 0; }
+/* With the keyboard up there is room for the box and the results, not much else. */
+html.phone.keyboard nav, html.phone.keyboard #find :is(h1, .chips, .filters) { display: none; }
+/* One left edge for everything, and the button where the thumb is. */
+#access { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; gap: 1rem; padding: 2.5rem 1.5rem 1.5rem; overflow-y: auto; background: var(--bg); }
+#access img { width: 3.5rem; height: 3.5rem; }
+#access h1 { text-wrap: balance; margin: 0; }
+#access ol { margin: .5rem 0 0; padding-left: 1.25rem; display: grid; gap: .6rem; }
+#access .button { margin-top: auto; flex: none; justify-content: center; }
+html.phone #busy { bottom: 5rem; }
+html.phone.keyboard #busy { bottom: 1rem; }
+/* A tap is answered the moment the finger lands. */
+html.phone button:active { opacity: .6; }

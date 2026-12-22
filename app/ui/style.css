@@ -1,0 +1,207 @@
+/* The look of TidyNest, in one place.
+   - It should feel like part of Windows: its font, its icons, plain lists.
+   - Blue is for the one main action on a screen. Nothing else is coloured, except the chart.
+   - Nothing moves or grows when the pointer is over it; only the background changes.
+   - Sizes are in rem so the text size setting scales everything. */
+
+/* ---------- Colours ---------- */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --side: #f3f3f3; --hover: #f0f0f0; --on: #e6e6e6; --line: #e1e1e1; --edge: #8a8a8a;
+  --text: #1b1b1b; --dim: #525252; --accent: #0f5bbd; --accent-hover: #0c4c9e; --on-accent: #fff;
+  --warn: #8a4b00;
+  --pictures: #257de0; --videos: #f47230; --music: #00b894; --documents: #f2a600;
+  --archives: #ee7fac; --apps: #008a17; --other: #6a4ce2; --system: #8b8b8b;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #202020; --side: #191919; --hover: #2b2b2b; --on: #333333; --line: #383838; --edge: #8c8c8c;
+  --text: #f3f3f3; --dim: #c2c2c2; --accent: #6db3ff; --accent-hover: #8cc3ff; --on-accent: #07182b;
+  --warn: #ffc46b;
+  --pictures: #338ced; --videos: #e76624; --music: #00a888; --documents: #d28e05;
+  --archives: #e24d8b; --apps: #0aac23; --other: #9887ef; --system: #777777;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html { font-size: 16px; background: var(--bg); }
+/* See early.js. Shows by itself after 3 seconds, should main.js ever fail. */
+.starting body { visibility: hidden; animation: appear 0s 3s forwards; }
+@keyframes appear { to { visibility: visible; } }
+body { margin: 0; height: 100vh; display: flex; background: var(--bg); color: var(--text); font: 1rem/1.45 "Segoe UI Variable Text", "Segoe UI", sans-serif; }
+[hidden] { display: none !important; }
+h1, h2, h3, p, fieldset { margin: 0; padding: 0; border: 0; }
+h1 { font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 1.75rem; font-weight: 600; line-height: 1.25; margin-bottom: .5rem; }
+h2 { font-size: 1.1rem; font-weight: 600; margin: 2.2rem 0 .6rem; }
+h3 { font-size: 1rem; font-weight: 600; margin-bottom: .4rem; }
+button, select, input { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+i[data-icon] { display: inline-flex; font-style: normal; }
+/* The icons that come with Windows 11, or their older set on Windows 10. */
+.icon { font-family: "Segoe Fluent Icons", "Segoe MDL2 Assets"; font-style: normal; font-weight: 400; font-size: 1.1em; line-height: 1; width: 1.25em; text-align: center; flex: none; }
+.dim { color: var(--dim); }
+.grow { flex: 1; min-width: 0; }
+.lead { color: var(--dim); margin-bottom: 1rem; }
+kbd { font: inherit; font-size: .9em; padding: .1rem .45rem; border: 1px solid var(--edge); border-radius: 4px; }
+
+/* ---------- Side bar ---------- */
+nav { width: 13rem; flex: none; display: flex; flex-direction: column; gap: 2px; padding: .5rem; background: var(--side); border-right: 1px solid var(--line); overflow-y: auto; }
+.brand { display: flex; align-items: center; gap: .6rem; padding: .6rem .7rem 1.1rem; font-weight: 600; }
+.brand img { width: 1.5rem; }
+nav button { display: flex; align-items: center; gap: .8rem; padding: .6rem .7rem; border-radius: 4px; text-align: left; }
+nav button:hover { background: var(--hover); }
+nav button[aria-current] { background: var(--on); font-weight: 600; }
+nav .last { margin-top: auto; }
+
+/* ---------- Pages ---------- */
+main { flex: 1; min-width: 0; overflow-y: auto; padding: 1.75rem 2.25rem 2rem; }
+main > * { max-width: 52rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.25rem; padding: .35rem 1rem; border-radius: 4px; border: 1px solid var(--line); background: var(--side); }
+.button:hover { background: var(--on); }
+.button.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.button.main:hover { background: var(--accent-hover); }
+.button:disabled { opacity: .45; cursor: default; }
+.button.large { min-height: 2.75rem; padding-inline: 1.6rem; }
+.icon-button { display: inline-flex; padding: .5rem; border-radius: 4px; color: var(--dim); }
+.icon-button:hover { background: var(--hover); color: var(--text); }
+.buttons { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+
+/* ---------- A list of things to choose ---------- */
+.menu { border-top: 1px solid var(--line); }
+.menu > button { display: flex; align-items: center; gap: 1rem; width: 100%; padding: .85rem .6rem; text-align: left; border-bottom: 1px solid var(--line); }
+.menu > button:hover { background: var(--hover); }
+.menu > button > .icon, .menu > button > i:first-child { font-size: 1.35rem; }
+.menu b { display: block; font-weight: 600; }
+.menu small { display: block; color: var(--dim); font-size: .9rem; }
+.menu i[data-icon="next"], .menu > button > .icon:last-child:not(:first-child) { font-size: .8rem; color: var(--dim); }
+
+/* ---------- Home ---------- */
+.bar { display: flex; gap: 2px; height: 1.5rem; }
+.bar button { min-width: 4px; padding: 0; }
+.bar button:first-child { border-radius: 4px 0 0 4px; }
+.bar button:last-child { border-radius: 0 4px 4px 0; }
+.bar button:hover, .bar button.on { outline: 2px solid var(--text); outline-offset: 1px; z-index: 1; }
+.bar .free { background: var(--side); border: 1px solid var(--line); }
+.bar.wait { background: var(--side); border-radius: 4px; }
+.legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); column-gap: 1.5rem; margin-top: .8rem; }
+.legend button:not(.more) { display: flex; align-items: center; gap: .6rem; padding: .35rem .5rem; border-radius: 4px; text-align: left; }
+.legend button:not(.more):hover { background: var(--hover); }
+.legend button.on { background: var(--on); }
+.legend .mark { width: .75rem; height: .75rem; border-radius: 2px; flex: none; }
+.legend .more { grid-column: 1 / -1; justify-self: start; }
+.legend b { font-weight: 600; font-variant-numeric: tabular-nums; }
+#biggest { margin-top: 1rem; }
+.warn { color: var(--warn); font-weight: 600; }
+.stats { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
+.stat { color: var(--dim); }
+.stat b { display: block; font-size: 1.6rem; font-weight: 600; color: var(--text); line-height: 1.2; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem; margin-top: 1.5rem; }
+.hbar { display: grid; grid-template-columns: 9rem 1fr auto; align-items: center; gap: .7rem; padding: .3rem 0; }
+.hbar .track { height: .6rem; }
+.hbar .fill { height: 100%; min-width: 3px; border-radius: 0 4px 4px 0; background: var(--pictures); }
+.hbar span:last-child { font-variant-numeric: tabular-nums; }
+
+/* ---------- Rows ---------- */
+.row { display: flex; align-items: center; gap: .8rem; padding: .55rem .5rem; border-bottom: 1px solid var(--line); }
+.row .grow b { display: block; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row small { display: block; color: var(--dim); font-size: .875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .size { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.row > .icon { color: var(--dim); }
+
+/* ---------- Waiting and results ---------- */
+.result { padding-top: .5rem; }
+.result h1 { font-size: 2.2rem; }
+.spinner { width: 2.75rem; height: 2.75rem; flex: none; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: spin .9s linear infinite; }
+.spinner.filling { border: 0; animation: none; background: conic-gradient(var(--accent) var(--done), var(--line) 0); mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 calc(100% - 3px)); }
+.wait { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; min-height: calc(100vh - 12rem); margin-inline: auto; }
+.wait-line { display: flex; align-items: center; gap: 1.1rem; }
+.wait h2 { margin: 0; }
+.bone { display: flex; align-items: center; gap: .8rem; padding: 1rem .5rem; border-bottom: 1px solid var(--line); }
+.bone > * { height: .8rem; border-radius: 3px; background: var(--on); animation: breathe 1.4s ease-in-out infinite; }
+.bone i { width: 1.2rem; height: 1.2rem; flex: none; }
+.bone span { width: 45%; }
+.bone b { width: 3.5rem; margin-left: auto; }
+.bone:nth-child(even) span { width: 30%; }
+@keyframes breathe { 50% { opacity: .4; } }
+.select-all b { font-weight: 600 !important; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.fails { margin-top: 1.2rem; }
+.fails summary { cursor: pointer; padding: .3rem 0; }
+
+/* ---------- Groups you can tick ---------- */
+.section { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 1.8rem 0 .4rem; }
+.section h2 { margin: 0; }
+.group { border-top: 1px solid var(--line); }
+.group:last-of-type { border-bottom: 1px solid var(--line); }
+.group-head { display: flex; align-items: center; gap: .8rem; padding: .3rem .5rem; }
+.group-head > .open { display: flex; align-items: center; gap: .9rem; flex: 1; min-width: 0; text-align: left; padding: .45rem .3rem; border-radius: 4px; }
+.group-head > .open:hover { background: var(--hover); }
+.group-head b { font-weight: 600; display: block; }
+.group-head small { color: var(--dim); display: block; font-size: .875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.group-head .size { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.group .turn { display: inline-flex; font-size: .8rem; color: var(--dim); }
+.group.opened .turn { transform: rotate(180deg); }
+.group .list { padding: 0 .5rem .4rem 2.6rem; max-height: 21rem; overflow: auto; }
+input[type="checkbox"] { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); flex: none; cursor: pointer; }
+label.row { cursor: pointer; }
+.foot { position: sticky; bottom: -2rem; margin-top: 1rem; margin-bottom: -2rem; padding: .9rem 0; display: flex; align-items: center; gap: 1rem; background: var(--bg); border-top: 1px solid var(--line); }
+.foot b { margin-left: auto; font-size: 1.2rem; }
+
+/* ---------- Find ---------- */
+.searchbox { display: flex; align-items: center; gap: .8rem; margin-top: .8rem; padding: 0 .9rem; border: 1px solid var(--edge); border-bottom-width: 2px; border-radius: 4px; }
+.searchbox:focus-within { border-bottom-color: var(--accent); }
+#box { flex: 1; min-width: 0; padding: .7rem 0; border: 0; outline: 0; background: none; font-size: 1.1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .8rem; }
+.chips button { display: flex; align-items: center; gap: .45rem; padding: .35rem .8rem; border-radius: 4px; border: 1px solid var(--line); }
+.chips button:hover { background: var(--hover); }
+.chips button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.filters label { display: flex; align-items: center; gap: .4rem; color: var(--dim); }
+select { padding: .35rem .5rem; border-radius: 4px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+#status { margin-left: auto; font-size: .875rem; }
+#results { margin-top: .8rem; }
+#results .row.on { background: var(--on); }
+#results .row:hover:not(.on) { background: var(--hover); }
+.empty { padding: 2rem .5rem; color: var(--dim); }
+
+/* ---------- Settings ---------- */
+fieldset { margin-top: 1.4rem; }
+legend { font-weight: 600; margin-bottom: .5rem; padding: 0; }
+/* One choice out of a few, side by side. The radio buttons are still there for the keyboard. */
+.choices { display: flex; gap: 2px; max-width: 30rem; padding: 3px; border: 1px solid var(--line); border-radius: 6px; }
+.choices label { flex: 1; min-width: 0; position: relative; }
+.choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choices span { display: grid; place-items: center; height: 100%; min-height: 2.5rem; padding: .3rem .4rem; border-radius: 4px; text-align: center; line-height: 1.25; pointer-events: none; }
+.choices label:hover span { background: var(--hover); }
+.choices input:checked + span { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.choices input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 1px; }
+.version { margin-top: 1.2rem; font-size: .9rem; }
+
+/* ---------- On top ---------- */
+#drop { position: fixed; inset: .8rem; z-index: 9; max-width: none; display: grid; place-content: center; font-size: 1.5rem; font-weight: 600; border: 2px dashed var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--bg) 94%, transparent); }
+#tip { position: fixed; z-index: 8; pointer-events: none; padding: .35rem .7rem; border-radius: 4px; background: var(--text); color: var(--bg); font-size: .9rem; }
+#toast { position: fixed; z-index: 8; right: 1.5rem; bottom: 1.5rem; max-width: 24rem; padding: .8rem 1.1rem; border-radius: 4px; background: var(--text); color: var(--bg); }
+dialog { width: min(30rem, 92vw); padding: 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); box-shadow: 0 16px 48px #0006; }
+dialog::backdrop { background: #0007; }
+dialog h2 { font-size: 1.25rem; margin: 0 0 .8rem; }
+dialog .row { align-items: flex-start; }
+dialog .row .grow b { white-space: normal; font-weight: 600; }
+dialog .row span { display: block; }
+dialog .buttons { justify-content: flex-end; }
+
+@media (max-width: 760px) {
+  nav { width: 5.5rem; padding: .3rem; }
+  nav button { flex-direction: column; gap: .25rem; text-align: center; font-size: .8rem; }
+  .brand { justify-content: center; font-size: 0; gap: 0; }
+  main { padding: 1.25rem 1rem 2rem; }
+}
+.more { margin: .5rem 0; }
+.icon.drawn { height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.spinner.small { display: inline-block; width: 1.1rem; height: 1.1rem; border-width: 2px; }
+.loading { display: flex; align-items: center; gap: .7rem; padding: .8rem 0; color: var(--dim); }
+#busy { position: fixed; z-index: 9; left: 50%; bottom: 1.5rem; translate: -50% 0; display: flex; align-items: center; gap: .7rem; padding: .6rem 1rem; white-space: nowrap; border: 1px solid var(--line); border-radius: 4px; background: var(--side); box-shadow: 0 4px 16px #0004; pointer-events: none; }
+#busy[hidden] { display: none; }
+.turning .icon { animation: spin .9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .spinner, .turning .icon { animation-duration: 3s; } .bone > * { animation: none; } }

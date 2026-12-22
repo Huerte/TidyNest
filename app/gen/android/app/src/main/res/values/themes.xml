@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.tidynest" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:colorBackground">@color/page</item>
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:statusBarColor">@color/page</item>
+        <item name="android:navigationBarColor">@color/page</item>
+    </style>
+</resources>

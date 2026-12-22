@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # The final size and speed settings are for releases; checks do not need them.
+  CARGO_PROFILE_RELEASE_LTO: "false"
+
+jobs:
+  engine:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - name: Engine tests (tidy, find, clean)
+        run: cargo test --locked -p tidynest-core
+
+  app:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - name: The app compiles
+        run: cargo check --locked -p tidynest
+
+  screens:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Every screen draws without errors
+        run: node tools/screenshots.mjs screens
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screens
+          path: screens
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: Swatinem/rust-cache@v2
+      - run: rustup target add aarch64-linux-android
+      - name: The phone app builds
+        working-directory: app
+        run: |
+          chmod +x gen/android/gradlew
+          export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          npx --yes "@tauri-apps/cli@2" android build --debug --apk --target aarch64 -- --locked

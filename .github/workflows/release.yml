@@ -1,0 +1,151 @@
+# Makes a GitHub Release when pushing a version tag, for example:
+#   git tag v1.0.0
+#   git push origin v1.0.0
+#
+# The Release gets four files with fixed names, so the links in the README always work:
+#   TidyNest-Setup.exe      the Windows installer (no administrator rights needed)
+#   TidyNest-Portable.exe   the same app as one file, nothing to install
+#   TidyNest.apk            the Android app, for old (32-bit) and new phones
+#   SHA256SUMS.txt          checksums of all three
+#
+# The Windows files are not code-signed, so Windows may warn about an unknown publisher.
+#
+# The Android app must be signed with the same key in every release, or phones refuse the update.
+# Add these repository secrets before the first tag:
+#   ANDROID_KEYSTORE_BASE64   the keystore file, as base64
+#   ANDROID_KEY_ALIAS         the key's name inside it
+#   ANDROID_KEY_PASSWORD      its password
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Check that the tag matches the version in Cargo.toml
+        run: |
+          $version = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages.Where({ $_.name -eq 'tidynest' })[0].version
+          if ($env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag $env:GITHUB_REF_NAME does not match version v$version in Cargo.toml"
+          }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Tests
+        run: cargo test --locked -p tidynest-core
+
+      - name: Build the app and installer
+        working-directory: app
+        run: npx --yes "@tauri-apps/cli@2" build -- --locked
+
+      - name: Give the files their fixed names
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          $setup = @(Get-ChildItem target/release/bundle/nsis/*-setup.exe)
+          if ($setup.Count -ne 1) { throw "Expected one installer, found $($setup.Count)" }
+          Copy-Item $setup[0] dist/TidyNest-Setup.exe
+          Copy-Item target/release/tidynest.exe dist/TidyNest-Portable.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: Swatinem/rust-cache@v2
+      - name: Rust for phones
+        run: rustup target add aarch64-linux-android armv7-linux-androideabi
+
+      - name: The release key
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then
+            echo "::error::Add the ANDROID_KEYSTORE_BASE64 secret, or phones could not update the app."
+            exit 1
+          fi
+          echo "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          printf 'storeFile=%s\nkeyAlias=%s\npassword=%s\n' "$RUNNER_TEMP/release.jks" "$ALIAS" "$PASSWORD" > app/gen/android/keystore.properties
+
+      - name: Build the app
+        working-directory: app
+        run: |
+          chmod +x gen/android/gradlew
+          export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          npx --yes "@tauri-apps/cli@2" android build --apk --target aarch64 armv7 -- --locked
+          mkdir -p ../dist
+          cp gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk ../dist/TidyNest.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: dist
+
+  publish:
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum TidyNest-Setup.exe TidyNest-Portable.exe TidyNest.apk > SHA256SUMS.txt
+
+      - name: Publish the Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/TidyNest-Setup.exe
+            dist/TidyNest-Portable.exe
+            dist/TidyNest.apk
+            dist/SHA256SUMS.txt
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+          body: |
+            ## Download
+
+            | I want to... | File |
+            |---|---|
+            | Install on Windows (recommended) | [TidyNest-Setup.exe](https://github.com/Huerte/TidyNest/releases/latest/download/TidyNest-Setup.exe) |
+            | Run on Windows without installing | [TidyNest-Portable.exe](https://github.com/Huerte/TidyNest/releases/latest/download/TidyNest-Portable.exe) |
+            | Install on an Android phone | [TidyNest.apk](https://github.com/Huerte/TidyNest/releases/latest/download/TidyNest.apk) |
+
+            Windows may say it does not know the publisher. Click **More info**, then **Run anyway**.
+            Android may ask to allow installing from your browser. Allow it for this one install.
+
+            See [CHANGELOG.md](https://github.com/Huerte/TidyNest/blob/main/CHANGELOG.md) for what changed.

@@ -1,0 +1,3 @@
+# Filled by build.rs. Only this file is kept in git, so the folder is there.
+*
+!.gitignore
