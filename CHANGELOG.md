@@ -4,7 +4,7 @@ Notable changes to TidyNest. The format follows [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
-## [1.0.0]
+## [1.0.0] - 2026-12-22
 
 First release. TidyNest follows [Semantic Versioning](https://semver.org).
 

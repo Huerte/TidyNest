@@ -135,17 +135,16 @@ jobs:
             dist/TidyNest.apk
             dist/SHA256SUMS.txt
           fail_on_unmatched_files: true
-          generate_release_notes: true
           body: |
-            ## Download
+            Tidy folders, find files, free up space and zip them. Free, no account, nothing leaves your device.
 
-            | I want to... | File |
+            | Your device | Download |
             |---|---|
-            | Install on Windows (recommended) | [TidyNest-Setup.exe](https://github.com/Huerte/TidyNest/releases/latest/download/TidyNest-Setup.exe) |
-            | Run on Windows without installing | [TidyNest-Portable.exe](https://github.com/Huerte/TidyNest/releases/latest/download/TidyNest-Portable.exe) |
-            | Install on an Android phone | [TidyNest.apk](https://github.com/Huerte/TidyNest/releases/latest/download/TidyNest.apk) |
+            | Windows 10 or 11 | [TidyNest-Setup.exe](https://github.com/Huerte/TidyNest/releases/download/${{ github.ref_name }}/TidyNest-Setup.exe) |
+            | Windows, without installing | [TidyNest-Portable.exe](https://github.com/Huerte/TidyNest/releases/download/${{ github.ref_name }}/TidyNest-Portable.exe) |
+            | Android 7 or newer | [TidyNest.apk](https://github.com/Huerte/TidyNest/releases/download/${{ github.ref_name }}/TidyNest.apk) |
 
-            Windows may say it does not know the publisher. Click **More info**, then **Run anyway**.
-            Android may ask to allow installing from your browser. Allow it for this one install.
+            **Windows** may not know the publisher: click **More info**, then **Run anyway**.
+            **Android** may ask to allow installing from your browser: allow it once.
 
-            See [CHANGELOG.md](https://github.com/Huerte/TidyNest/blob/main/CHANGELOG.md) for what changed.
+            [What's included](https://github.com/Huerte/TidyNest/blob/${{ github.ref_name }}/CHANGELOG.md) · [Help](https://github.com/Huerte/TidyNest/blob/${{ github.ref_name }}/docs/setup-guide.md)

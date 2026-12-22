@@ -156,6 +156,7 @@ async function shrink(path, undo = false) {
     done(
       undo ? "Back to normal" : change ? `${bytes(change)} saved` : "Nothing to gain here",
       el("p", { className: "lead" }, `${path} used ${bytes(before)} on disk and now uses ${bytes(after)}.`),
+      !undo && !change && el("p", {}, "Its files are already compressed, or this drive cannot compress them."),
       el("div", { className: "buttons" },
         button("Open folder", () => openItem(path, false), { iconName: "folder" }),
         !undo && change > 0 && button("Undo", () => shrink(path, true), { iconName: "undo" }),

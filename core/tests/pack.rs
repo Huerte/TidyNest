@@ -144,13 +144,37 @@ fn unpacks_7z_with_the_tool_in_windows() {
     assert!(!t.0.join("broken").exists());
 }
 
+/// Whether Windows can compress files where the tests run. Some drives cannot, such as those of
+/// build servers. Asked of Windows itself, not of TidyNest, so a fault in TidyNest still fails the test.
+fn drive_can_compress(t: &Temp) -> bool {
+    use std::os::windows::ffi::OsStrExt;
+    let file = t.file("probe.log", "the same line again and again\n".repeat(100_000).as_bytes());
+    let compact = PathBuf::from(std::env::var_os("SystemRoot").unwrap()).join("System32/compact.exe");
+    Command::new(compact).args(["/c", "/a", "/i", "/q", "/exe:lzx"]).arg(&file).output().unwrap();
+    let wide: Vec<u16> = file.as_os_str().encode_wide().chain([0]).collect();
+    let mut high = 0u32;
+    // SAFETY: NUL-terminated path and a valid out pointer.
+    let low = unsafe { windows_sys::Win32::Storage::FileSystem::GetCompressedFileSizeW(wide.as_ptr(), &mut high) };
+    let size = fs::metadata(&file).unwrap().len();
+    high == 0 && low != u32::MAX && u64::from(low) < size / 2
+}
+
 #[test]
 fn shrinking_keeps_files_the_same_and_can_be_undone() {
     let t = Temp::new("shrink");
     let text = "the same line again and again\n".repeat(100_000);
     t.file("App/data.log", text.as_bytes());
     let progress = Progress::default();
+    let can = drive_can_compress(&t);
     let shrunk = pack::shrink(&t.0.join("App"), false, &progress).unwrap();
+    if !can {
+        // Written straight to the console, so it shows even when the test passes.
+        use std::io::Write;
+        let _ = writeln!(std::io::stderr(), "NOTE: this drive cannot compress, so shrinking was not tested.");
+        assert_eq!(shrunk.after, shrunk.before, "{shrunk:?}");
+        assert_eq!(read(&t.0, "App/data.log"), text.as_bytes());
+        return;
+    }
     assert!(shrunk.after < shrunk.before / 2, "{shrunk:?}");
     assert_eq!(read(&t.0, "App/data.log"), text.as_bytes());
     let back = pack::shrink(&t.0.join("App"), true, &progress).unwrap();

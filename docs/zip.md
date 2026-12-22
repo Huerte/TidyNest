@@ -28,6 +28,7 @@ Under **Not touched for a long time** are folders and projects unchanged for 6 m
 **Shrink** uses the compression built into Windows. The folder takes less space, and every file still opens and runs as before. Nothing has to be unzipped.
 
 - It suits apps, games and old projects. It gains little on pictures and videos.
+- Some drives cannot compress files this way, such as USB sticks formatted as FAT32 or exFAT. Nothing changes there.
 - A file you change later goes back to its full size.
 - **Undo a shrink** puts a folder back to normal.
 - Folders with files that are only in the cloud are left alone.
