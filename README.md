@@ -30,7 +30,7 @@
 | | |
 |---|---|
 | **Tidy** | Sorts a messy folder, with a check first and an undo after |
-| **Find** | Finds a file as you type |
+| **Files** | Browse, search, rename, move and delete |
 | **Clean** | Removes junk, and shows your own big or repeated files before anything goes |
 | **Zip** | Zips old things and unzips downloads |
 

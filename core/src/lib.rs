@@ -3,6 +3,7 @@
 pub mod bin;
 pub mod clean;
 mod disk;
+pub mod files;
 pub mod history;
 pub mod organize;
 pub mod pack;

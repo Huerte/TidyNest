@@ -12,35 +12,37 @@ TidyNest needs that to find, tidy, zip and clean. Nothing leaves your phone.
 
 ## Around the app
 
-- The bar at the bottom has **Home**, **Tidy**, **Find** and **Clean**. **Back** goes one step at a time: out of a list or a result, then to the page you came from. A page keeps your place when you switch away; tap its tab again to start over.
-- **Zip and unzip** is on Home, under **Get space back**.
+- The bar at the bottom has **Home**, **Files** and **Clean**. **Back** goes one step at a time: out of a list or a result, then to the page you came from. A page keeps your place when you switch away; tap its tab again to start over.
+- **Sort a folder** and **Zip and unzip** are on Home.
 - The two buttons at the top of Home are the **menu** (text size, colours, the bin and GitHub) and a cup that opens [the coffee page](https://ko-fi.com/huerte), if you want to say thanks.
 - Long lists show the first three. Tap **See more** for the rest.
 
 ## What is the same
 
-Find, tidy with undo, clean, the same file saved twice, zip and unzip, old things worth zipping, and the storage picture on Home.
+Browsing and searching your files, rename, move and delete, tidy with undo, clean, the same file saved twice, zip and unzip, old things worth zipping, and the storage picture on Home.
 
 ## What is different
 
 | | On a phone |
 |---|---|
 | **The bin** | Android has no Recycle Bin for files, so TidyNest keeps its own. Open it from the **menu**, at the top of Home. It takes space until you empty it. |
-| **Cache of all apps** | Android 8 and newer: **Clean > Cache of all apps**. [How it works](#cache-of-all-apps) |
+| **App cache** | Android 8 and newer: **Clean > App cache**. [How it works](#app-cache) |
 | **rar files** | Cannot be unzipped. zip, 7z and tar can. |
 | **Shrink** and the keyboard shortcut | Windows only |
 
-## Cache of all apps
+## App cache
 
 Android lets no app empty another app's cache. Only you can, in the phone's settings, one app at a time. TidyNest can press those buttons for you.
 
-1. Tap **Clean**, then **Cache of all apps**.
+1. Tap **Clean**, then **App cache**.
 2. The first time, tap **Allow** and switch TidyNest on, so it can see how big each cache is.
-3. Untick any app you want to leave (or use **Select all**), then tap **Clear**.
-4. The first time, switch on the **TidyNest** cache helper when asked. It is under **Accessibility**, often below **Downloaded apps**.
-5. Tap **Clear** again and leave the phone alone while Settings opens each app in turn. **Stop** ends it.
+3. Tap **Clear**. To leave some apps alone, open **Choose apps** first and untick them.
+4. The first time, switch on the **TidyNest** cache helper when asked. It is under **Accessibility**, often below **Downloaded apps**. Tap **TidyNest**, switch on **Use TidyNest**, then press **Back**.
+5. Clearing starts by itself. Leave the phone alone while Settings opens each app in turn. **Stop** ends it.
 
-It takes about a second per app. At the end TidyNest measures again and shows what was really freed. Home counts what was freed under **Cleaned by you**. Android keeps a little for some apps, such as browsers, even when you press **Clear cache** yourself, and apps make some cache again when you use them.
+It takes about a second per app. At the end TidyNest measures again and shows what was really freed. Home counts what was freed under **What you have cleaned**. Android keeps part of the cache of some apps, such as browsers, even when you press **Clear cache** yourself, and apps make some cache again when you use them.
+
+Some phones switch the helper off when TidyNest is closed from the recent apps list, to save battery. TidyNest then asks you to switch it on again.
 
 **What the helper can do.** Android warns that an accessibility service can see your screen and press buttons. TidyNest only looks at the Settings app, only presses **Storage** and **Clear cache**, and only after you tap **Clear**. It never presses **Clear storage**. You can switch it off again at any time.
 

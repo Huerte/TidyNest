@@ -5,7 +5,7 @@ mod indexer;
 mod platform;
 mod state;
 
-use commands::{clean, dashboard, organize, pack, search, system};
+use commands::{clean, dashboard, files, organize, pack, search, system};
 use state::Shared;
 use std::io::Write;
 use std::sync::Arc;
@@ -96,6 +96,9 @@ pub fn run() {
             dashboard::space_map,
             system::quick_folders,
             system::list_dir,
+            files::rename_item,
+            files::move_items,
+            files::delete_items,
             #[cfg(desktop)]
             system::pick_folder,
             #[cfg(desktop)]

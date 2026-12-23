@@ -1,12 +1,12 @@
 # Free up space
 
-1. Click **Clean**. Choose **My PC** (on a phone, **My phone**), **One folder** or **The same file saved twice**.
-2. Look at the list and tick what may go.
+1. Click **Clean**, then **Junk files**. **More ways** has **Same file saved twice** and **Check one folder**.
+2. Safe things are ticked. Open **Your own files** or **For programmers** to see and tick the rest.
 3. Click **Clean**, read the question, and click **Clean** again.
 
 On Windows, close your browser and other apps first. Apps that are open are skipped.
 
-On a phone, files go to TidyNest's own bin instead of the Recycle Bin, and **Cache of all apps** clears other apps' cache by pressing the buttons in Settings for you. [More](android.md#cache-of-all-apps)
+On a phone, files go to TidyNest's own bin instead of the Recycle Bin, and **App cache** clears other apps' cache by pressing the buttons in Settings for you. [More](android.md#app-cache)
 
 ## Safe
 

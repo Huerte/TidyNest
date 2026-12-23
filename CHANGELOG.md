@@ -4,6 +4,20 @@ Notable changes to TidyNest. The format follows [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-23
+
+### Added
+- **Files**: browse by kind or folder, rename, move, delete to the bin, share (phone), and look as a list, a compact list or a grid with small pictures
+
+### Changed
+- A simpler Home, and three tabs: Home, Files and Clean. Details stay folded until you tap them
+- Find became part of Files; its kind, folder and date filters and the round arrow are gone
+- Popups are shorter and scroll
+
+### Fixed
+- On some phones the screen stayed blank after coming back from Settings
+- After the cache helper is switched on, clearing carries on by itself
+
 ## [1.0.0] - 2026-12-22
 
 First release. TidyNest follows [Semantic Versioning](https://semver.org).

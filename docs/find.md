@@ -1,18 +1,25 @@
-# Find a file
+# Your files
 
-Click **Find** and type part of the name. Big or small letters do not matter.
+Click **Files**. Pick a kind such as **Pictures** or **Downloads**, or open **All folders**.
+
+To search, type part of the name. Big or small letters do not matter.
 
 | You type | You get |
 |---|---|
 | `beach` | Everything with "beach" in the name |
 | `beach 2026` | Names with both words |
 | `.pdf` | All PDF files |
-| nothing, and tap **Pictures** | Your pictures, newest first |
 
-**Open** opens the file. **Folder** shows where it is.
+## Open, rename, move, delete
 
-On a phone, tap a result to open it. TidyNest looks for new files again when you come to this page.
+Tap a file to see it, then choose **Open**, **Rename**, **Move** or **Delete**. On a phone there is also **Share**. For a folder, tap the three dots.
 
-On Windows, with the keyboard: arrows to move, **Enter** to open, **Ctrl + Enter** to show the folder. **Ctrl + Shift + Space** brings up Find from anywhere while TidyNest is open.
+To do several at once, tap **Select** (on a phone you can also hold your finger on one), tick them, then **Move** or **Delete**.
 
-A file you just saved outside your user folder may be missing. Click the round arrow to look again.
+Deleted things go to the Recycle Bin on a PC, and to TidyNest's bin on a phone, so you can get them back.
+
+## Three ways to look
+
+The buttons above the list switch between **List**, **Compact** and **Grid**. Pictures and videos start as a grid.
+
+On Windows, **Enter** opens the first result and **Ctrl + Enter** shows its folder. **Ctrl + Shift + Space** brings up search from anywhere while TidyNest is open.

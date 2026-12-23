@@ -28,10 +28,11 @@ function showBiggest(slice) {
   for (const node of document.querySelectorAll("[data-kind]")) node.classList.toggle("on", node.dataset.kind === open);
   const box = $("biggest");
   box.hidden = open === null;
+  if (open !== null) $("uses").open = true;
   if (open === null) return;
   if (slice.kind === "System") {
     box.replaceChildren(el("p", { className: "dim" }, android ? "Android, your apps and their data. Remove apps in the phone's settings." : "Windows, your apps and their data. Do not delete these by hand."),
-      el("div", { className: "buttons" }, button("Remove junk", openClean, { iconName: "broom" })));
+      el("div", { className: "buttons" }, button("Free up space", openClean, { iconName: "broom" })));
     return;
   }
   box.replaceChildren(

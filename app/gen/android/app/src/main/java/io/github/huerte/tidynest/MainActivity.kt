@@ -4,16 +4,24 @@ import android.Manifest
 import android.app.AppOpsManager
 import android.app.UiModeManager
 import android.app.usage.StorageStatsManager
+import android.content.ClipData
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.media.ThumbnailUtils
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.os.Process
+import android.provider.MediaStore
 import android.provider.Settings
+import android.util.Base64
+import android.util.Size
 import android.view.View
 import android.webkit.JavascriptInterface
 import android.webkit.MimeTypeMap
@@ -25,13 +33,16 @@ import androidx.core.content.FileProvider
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.util.concurrent.Executors
 import kotlin.concurrent.thread
 import org.json.JSONArray
 import org.json.JSONObject
 
 class MainActivity : TauriActivity() {
   private var page: WebView? = null
+  private val pictures = Executors.newSingleThreadExecutor()
 
   /** The page's background, known before the page is there: the colours chosen in the app, or the phone's own. */
   private fun background(): Int {
@@ -55,6 +66,18 @@ class MainActivity : TauriActivity() {
       val typing = insets.isVisible(WindowInsetsCompat.Type.ime())
       page?.evaluateJavascript("document.documentElement.classList.toggle('keyboard', $typing)", null)
       WindowInsetsCompat.CONSUMED
+    }
+  }
+
+  /** Coming back from Settings, some phones keep the page but do not draw it: a blank screen until
+   *  something on it changes. So change something too faint to see, once it is back and once more after. */
+  override fun onWindowFocusChanged(hasFocus: Boolean) {
+    super.onWindowFocusChanged(hasFocus)
+    if (!hasFocus) return
+    for (wait in longArrayOf(100, 600)) {
+      page?.postDelayed({
+        page?.evaluateJavascript("document.body.style.opacity = '0.99'; setTimeout(() => document.body.style.opacity = '', 100)", null)
+      }, wait)
     }
   }
 
@@ -127,8 +150,21 @@ class MainActivity : TauriActivity() {
     @JavascriptInterface
     fun helperOn(): Boolean = CacheHelper.on != null
 
+    /** Switched on in Settings, even if Android has not started it (yet). */
     @JavascriptInterface
-    fun askHelper() = runOnUiThread { openFirst(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+    fun helperSwitchedOn(): Boolean = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+      .orEmpty().split(':').any { ComponentName.unflattenFromString(it) == ComponentName(this@MainActivity, CacheHelper::class.java) }
+
+    /** A screen of Settings in its own task, so Back from it comes straight here. */
+    @JavascriptInterface
+    fun askHelper() = runOnUiThread {
+      val own = ComponentName(this@MainActivity, CacheHelper::class.java).flattenToString()
+      openFirst(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        // Some phones scroll to TidyNest and light it up; the others ignore this.
+        .putExtra(":settings:fragment_args_key", own)
+        .putExtra(":settings:show_fragment_args", Bundle().apply { putString(":settings:fragment_args_key", own) }))
+    }
 
     @JavascriptInterface
     fun clearing(): Boolean = CacheHelper.running
@@ -197,6 +233,48 @@ class MainActivity : TauriActivity() {
         // A phone without a browser has nowhere to show it.
         Toast.makeText(this@MainActivity, address, Toast.LENGTH_LONG).show()
       }
+    }
+
+    /** A small picture of a photo or video, made one at a time so a slow phone keeps up. Answers through window.thumbDone. */
+    @JavascriptInterface
+    fun thumbnail(path: String, size: Int, ticket: Int) {
+      pictures.execute {
+        val data = runCatching { smallPicture(File(path), size.coerceIn(64, 1280)) }.getOrNull().orEmpty()
+        runOnUiThread { page?.evaluateJavascript("window.thumbDone?.($ticket, '$data')", null) }
+      }
+    }
+
+    private fun smallPicture(file: File, size: Int): String {
+      val video = MimeTypeMap.getSingleton().getMimeTypeFromExtension(file.extension.lowercase())?.startsWith("video/") == true
+      val picture: Bitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        if (video) ThumbnailUtils.createVideoThumbnail(file, Size(size, size), null)
+        else ThumbnailUtils.createImageThumbnail(file, Size(size, size), null)
+      } else if (video) {
+        @Suppress("DEPRECATION")
+        ThumbnailUtils.createVideoThumbnail(file.path, MediaStore.Images.Thumbnails.MINI_KIND) ?: return ""
+      } else {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(file.path, bounds)
+        val shrink = BitmapFactory.Options().apply { inSampleSize = maxOf(1, maxOf(bounds.outWidth, bounds.outHeight) / size) }
+        BitmapFactory.decodeFile(file.path, shrink) ?: return ""
+      }
+      val out = ByteArrayOutputStream()
+      picture.compress(Bitmap.CompressFormat.JPEG, 80, out)
+      return "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+    }
+
+    /** Hands a file to another app: a chat, mail, Bluetooth. Returns why not, or an empty string. */
+    @JavascriptInterface
+    fun share(path: String): String = try {
+      val file = File(path)
+      val uri = FileProvider.getUriForFile(this@MainActivity, "$packageName.fileprovider", file)
+      val type = MimeTypeMap.getSingleton().getMimeTypeFromExtension(file.extension.lowercase()) ?: "*/*"
+      val send = Intent(Intent.ACTION_SEND).setType(type).putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+      send.clipData = ClipData.newRawUri(file.name, uri)
+      startActivity(Intent.createChooser(send, file.name))
+      ""
+    } catch (e: Exception) {
+      "It could not be shared."
     }
 
     /** Opens a file in whatever app handles it. Returns why not, or an empty string. */

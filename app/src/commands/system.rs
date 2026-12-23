@@ -48,6 +48,8 @@ pub struct Entry {
     name: String,
     path: PathBuf,
     is_dir: bool,
+    size: u64,
+    modified: u64,
 }
 
 #[derive(Serialize)]
@@ -69,7 +71,18 @@ pub async fn list_dir(path: Option<PathBuf>) -> Result<Listing, String> {
             .flatten()
             .filter_map(|e| {
                 let name = e.file_name().to_string_lossy().into_owned();
-                (!name.starts_with('.')).then(|| Entry { name, path: e.path(), is_dir: e.file_type().is_ok_and(|t| t.is_dir()) })
+                if name.starts_with('.') {
+                    return None;
+                }
+                let meta = e.metadata().ok();
+                let modified = meta.as_ref().and_then(|m| m.modified().ok()?.duration_since(std::time::UNIX_EPOCH).ok());
+                Some(Entry {
+                    name,
+                    path: e.path(),
+                    is_dir: meta.as_ref().is_some_and(|m| m.is_dir()),
+                    size: meta.as_ref().filter(|m| m.is_file()).map_or(0, |m| m.len()),
+                    modified: modified.map_or(0, |d| d.as_secs()),
+                })
             })
             .collect();
         entries.sort_by_cached_key(|e| (!e.is_dir, e.name.to_lowercase()));

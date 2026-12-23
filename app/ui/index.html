@@ -12,8 +12,7 @@
 <nav aria-label="Main">
   <div class="brand"><img src="logo.svg" alt="">TidyNest</div>
   <button data-go="home"><i data-icon="home"></i>Home</button>
-  <button data-go="tidy"><i data-icon="sort"></i>Tidy</button>
-  <button data-go="find"><i data-icon="search"></i>Find</button>
+  <button data-go="files"><i data-icon="folder"></i>Files</button>
   <button data-go="clean"><i data-icon="broom"></i>Clean</button>
   <button class="last desktop" data-link="coffee"><i data-icon="coffee"></i>Buy me a coffee</button>
   <button class="desktop" data-go="settings"><i data-icon="settings"></i>Settings</button>
@@ -22,36 +21,41 @@
 <main id="home">
   <h1 data-device="Your phone">Your PC</h1>
   <p id="pc-free" class="lead"></p>
-  <p id="freed" class="lead" hidden></p>
   <div id="reading"></div>
   <div id="map" class="bar"></div>
-  <div id="tiles" class="legend"></div>
-  <div id="biggest" hidden></div>
+  <details id="uses"><summary>What is using space</summary>
+    <div id="tiles" class="legend"></div>
+    <div id="biggest" hidden></div>
+  </details>
 
-  <h2>Get space back</h2>
-  <div class="menu">
-    <button data-go="clean"><i data-icon="broom"></i><span class="grow"><b>Remove junk</b><small>Cache, leftovers, old downloads and copies</small></span><i data-icon="next"></i></button>
-    <button data-go="zip"><i data-icon="archive"></i><span class="grow"><b>Zip and unzip</b><small>Open a zip file, or pack old things to save space</small></span><i data-icon="next"></i></button>
-    <button data-go="tidy"><i data-icon="sort"></i><span class="grow"><b>Sort a messy folder</b><small>Puts files into named folders. You can undo it.</small></span><i data-icon="next"></i></button>
+  <div class="tiles">
+    <button data-go="clean"><i data-icon="broom"></i><span>Free up space</span></button>
+    <button data-go="files"><i data-icon="folder"></i><span>My files</span></button>
+    <button data-go="tidy"><i data-icon="sort"></i><span>Sort a folder</span></button>
+    <button data-go="zip"><i data-icon="archive"></i><span>Zip and unzip</span></button>
   </div>
 
-  <h2>Cleaned by you</h2>
-  <div id="you"></div>
+  <details id="past"><summary>What you have cleaned</summary>
+    <p id="freed" class="lead" hidden></p>
+    <div id="you"></div>
+  </details>
 </main>
 
 <main id="tidy" hidden><div id="tidy-body"></div></main>
 
-<main id="find" hidden>
-  <h1>Find a file</h1>
-  <div class="searchbox"><i data-icon="search"></i><input id="box" type="search" placeholder="Type part of the name" aria-label="Type part of the name" autocomplete="off" spellcheck="false"></div>
-  <div id="kinds" class="chips" role="group" aria-label="Kind of file"></div>
-  <div class="filters">
-    <label>In <select id="where"><option value="">Everywhere</option><option>Downloads</option><option>Desktop</option><option>Documents</option><option>Pictures</option><option>Videos</option><option>Music</option></select></label>
-    <label>Changed <select id="when"><option value="0">Any time</option><option value="1">Today</option><option value="7">This week</option><option value="31">This month</option></select></label>
-    <span id="status" class="dim"></span>
-    <button id="rescan" class="icon-button" aria-label="Look again" title="Look again"><i data-icon="refresh"></i></button>
+<main id="files" hidden>
+  <div class="head">
+    <button id="up" class="icon-button" aria-label="Back" title="Back" hidden><i data-icon="back"></i></button>
+    <h1 id="files-title">Files</h1>
+  </div>
+  <div class="searchbox"><i data-icon="search"></i><input id="box" type="search" placeholder="Search your files" aria-label="Search your files" autocomplete="off" spellcheck="false"></div>
+  <p id="status" class="dim" role="status"></p>
+  <div id="tools" class="tools" hidden>
+    <button id="select" class="button">Select</button>
+    <div id="views" class="views" role="group" aria-label="How to show them"></div>
   </div>
   <div id="results"></div>
+  <div id="picked" class="foot" hidden></div>
 </main>
 
 <main id="clean" hidden><div id="clean-body"></div></main>
@@ -75,7 +79,7 @@
     </div>
   </fieldset>
   <h2 class="desktop">Keyboard</h2>
-  <p class="desktop">Press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> anywhere in Windows to find a file.</p>
+  <p class="desktop">Press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> anywhere in Windows to search your files.</p>
   <h2>More</h2>
   <div class="menu">
     <button data-link="github"><i data-icon="github"></i><span class="grow"><b>GitHub</b><small>See the project or report a problem</small></span><i data-icon="next"></i></button>
@@ -88,6 +92,7 @@
 <div id="tip" role="tooltip" hidden></div>
 <div id="busy" role="status" hidden><span class="spinner small"></span><span id="busy-text"></span></div>
 <div id="toast" role="status" hidden></div>
+<dialog id="sheet"></dialog>
 <dialog id="confirm"></dialog>
 </body>
 </html>

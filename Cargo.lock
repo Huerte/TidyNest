@@ -1433,6 +1433,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "http-range"
+version = "0.1.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "094497de5e699d605388519b2b6f00ee17bd079043eb6de017d17e62ebcb701b"
+
+[[package]]
 name = "httparse"
 version = "1.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3294,6 +3300,7 @@ dependencies = [
  "gtk",
  "heck",
  "http",
+ "http-range",
  "jni",
  "libc",
  "log",
@@ -3637,7 +3644,7 @@ dependencies = [
 
 [[package]]
 name = "tidynest"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "libc",
  "notify",
@@ -3655,7 +3662,7 @@ dependencies = [
 
 [[package]]
 name = "tidynest-core"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "flate2",
  "libc",

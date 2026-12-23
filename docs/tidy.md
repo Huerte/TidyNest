@@ -1,10 +1,10 @@
 # Tidy a folder
 
-1. Click **Tidy** and choose a folder. On Windows you can also drop a folder on the window.
+1. On **Home**, click **Sort a folder** and choose one. On Windows you can also drop a folder on the window.
 2. Look at the groups. Click a group to see what is inside. Untick what should stay.
 3. Click **Tidy up**.
 
-Not happy? Click **Undo**. It is also on the Home page.
+Not happy? Click **Undo**. It is also on **Home**, under **What you have cleaned**.
 
 ## Where things go
 

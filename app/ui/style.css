@@ -178,17 +178,68 @@ legend { font-weight: 600; margin-bottom: .5rem; padding: 0; }
 .choices input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 1px; }
 .version { margin-top: 1.2rem; font-size: .9rem; }
 
+/* ---------- Folded away until asked for ---------- */
+details:not(.fails) > summary { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; padding: .4rem .5rem; border-bottom: 1px solid var(--line); cursor: pointer; font-weight: 600; list-style: none; }
+details:not(.fails) > summary::-webkit-details-marker { display: none; }
+details:not(.fails) > summary::after { content: ""; width: .5rem; height: .5rem; margin-right: .3rem; border: solid var(--dim); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details:not(.fails)[open] > summary::after { transform: rotate(225deg); }
+details:not(.fails) > summary:hover { background: var(--hover); }
+details { margin-top: .8rem; }
+summary .size { margin-left: auto; margin-right: .8rem; }
+
+/* ---------- Big choices ---------- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .6rem; margin-top: 1.2rem; }
+.tiles button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; min-height: 6.5rem; padding: .8rem .5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--side); font-weight: 600; text-align: center; }
+.tiles button:hover { background: var(--on); }
+.tiles .icon { font-size: 1.7rem; }
+
+/* ---------- Files ---------- */
+.head { display: flex; align-items: center; gap: .5rem; }
+.head h1 { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#status { font-size: .875rem; margin-top: .4rem; }
+#status:empty { display: none; }
+.tools { display: flex; align-items: center; justify-content: space-between; margin: .7rem 0 .3rem; }
+.views { display: flex; gap: 2px; }
+.views button[aria-pressed="true"] { background: var(--on); color: var(--text); }
+.item { position: relative; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+.item .hit { display: flex; align-items: center; gap: .8rem; flex: 1; min-width: 0; padding: .45rem .3rem; text-align: left; }
+.item .hit:hover { background: var(--hover); }
+.item b { display: block; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item small { display: block; color: var(--dim); font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item.picked { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+.face { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; overflow: hidden; border-radius: 6px; color: var(--dim); }
+.face .icon { font-size: 1.4rem; }
+.face img { width: 100%; height: 100%; object-fit: cover; }
+.compact .item .hit { padding-block: .1rem; min-height: 2.4rem; }
+.compact .face { width: 1.5rem; height: 1.5rem; }
+.compact .face .icon { font-size: 1.1rem; }
+.items.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr)); gap: .5rem; }
+.grid .item { border: 0; min-width: 0; border-radius: 8px; }
+.grid .item .hit { flex-direction: column; align-items: stretch; gap: .25rem; padding: .25rem; }
+.grid .face { width: 100%; height: auto; aspect-ratio: 1; background: var(--side); }
+.grid .face .icon { font-size: 2rem; }
+.grid b { font-size: .8rem; text-align: center; }
+.grid .dots { position: absolute; top: .25rem; right: .25rem; padding: .25rem; min-width: 0 !important; min-height: 0 !important; background: color-mix(in srgb, var(--bg) 80%, transparent); color: var(--text); }
+#picked b { margin: 0 auto 0 0; font-size: 1rem; }
+.preview { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; height: min(24vh, 16rem); flex: none; margin-bottom: .8rem; overflow: hidden; border-radius: 8px; background: var(--side); }
+.preview.plain { height: 5rem; }
+.preview .icon { font-size: 2.5rem; color: var(--dim); }
+.preview img { width: 100%; height: 100%; object-fit: contain; }
+#sheet h2 { margin-bottom: .2rem; overflow-wrap: anywhere; }
+#sheet .where { font-size: .875rem; overflow-wrap: anywhere; margin-bottom: .6rem; }
+#sheet input[type="text"] { width: 100%; padding: .7rem .8rem; border: 1px solid var(--edge); border-radius: 4px; background: var(--bg); }
+
 /* ---------- On top ---------- */
 #drop { position: fixed; inset: .8rem; z-index: 9; max-width: none; display: grid; place-content: center; font-size: 1.5rem; font-weight: 600; border: 2px dashed var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--bg) 94%, transparent); }
 #tip { position: fixed; z-index: 8; pointer-events: none; padding: .35rem .7rem; border-radius: 4px; background: var(--text); color: var(--bg); font-size: .9rem; }
 #toast { position: fixed; z-index: 8; right: 1.5rem; bottom: 1.5rem; max-width: 24rem; padding: .8rem 1.1rem; border-radius: 4px; background: var(--text); color: var(--bg); }
-dialog { width: min(30rem, 92vw); padding: 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); box-shadow: 0 16px 48px #0006; }
+dialog { width: min(30rem, 92vw); max-height: 72vh; max-height: 72dvh; overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem 1.25rem 0; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); box-shadow: 0 16px 48px #0006; }
 dialog::backdrop { background: #0007; }
 dialog h2 { font-size: 1.25rem; margin: 0 0 .8rem; }
 dialog .row { align-items: flex-start; }
 dialog .row .grow b { white-space: normal; font-weight: 600; }
 dialog .row span { display: block; }
-dialog .buttons { justify-content: flex-end; }
+dialog .buttons { justify-content: flex-end; position: sticky; bottom: 0; margin-top: .8rem; padding: .7rem 0 1rem; background: var(--bg); }
 
 @media (max-width: 760px) {
   nav { width: 5.5rem; padding: .3rem; }

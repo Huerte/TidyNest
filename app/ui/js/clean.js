@@ -10,21 +10,24 @@ const show = (...nodes) => $("clean-body").replaceChildren(...nodes.filter(Boole
 export function choose() {
   step("clean");
   show(
-    title("What should we clean?", "You see everything first. Nothing is removed until you say so."),
+    title("Free up space", "Nothing is removed until you say so."),
     menu(...[
-      ["system", `My ${DEVICE}`, "Cache, leftovers, old downloads and big forgotten files", () => check("clean_check", { folder: null })],
-      ["folder", "One folder", android ? "Choose it" : "Choose it, or drop it on the window", async () => {
-        const folder = await pickFolder();
-        if (folder) checkFolder(folder);
-      }],
-      bridge?.canClearCache?.() && ["app", "Cache of all apps", "Chrome, Facebook, games and the rest", () => import("../phone/appcache.js").then((phone) => phone.openCache(choose))],
-      ["copy", "The same file saved twice", "Compares your own folders. Can take a few minutes.", () => check("copies_check", {})],
-    ].filter(Boolean)));
+      ["broom", "Junk files", "Leftovers and old downloads", () => check("clean_check", { folder: null })],
+      bridge?.canClearCache?.() && ["app", "App cache", "Browsers, games and other apps", () => import("../phone/appcache.js").then((phone) => phone.openCache(choose))],
+    ].filter(Boolean)),
+    el("details", {}, el("summary", {}, "More ways"),
+      menu(
+        ["copy", "Same file saved twice", "Takes a few minutes", () => check("copies_check", {})],
+        ["folder", "Check one folder", android ? "Choose it" : "Choose it, or drop it on the window", async () => {
+          const folder = await pickFolder();
+          if (folder) checkFolder(folder);
+        }])));
 }
 
+// Only the first is open: the others need a look, or are not for everyone.
 const SECTIONS = [
   ["safe", "Safe to remove"],
-  ["look", "Your files: look first"],
+  ["look", "Your own files: check first"],
   ["dev", "For programmers"],
 ];
 
@@ -69,13 +72,16 @@ async function check(command, args, place) {
     const kinds = Object.keys(CLEAN).filter((k) => CLEAN[k].section === section && items.some((i) => i.kind === k));
     if (!kinds.length) continue;
     const mine = items.filter((i) => kinds.includes(i.kind));
-    nodes.push(el("div", { className: "section" }, el("h2", {}, text), el("span", { className: "dim" }, bytes(sum(mine)))));
-    for (const kind of kinds) {
+    const cards = kinds.map((kind) => {
       const list = items.filter((i) => i.kind === kind);
       const size = sum(list);
-      nodes.push(group({ iconName: CLEAN[kind].icon, title: CLEAN[kind].title, note: CLEAN[kind].note, size: size ? bytes(size) : String(list.length), items: list, ticked: list[0].ticked, chosen, onchange, row }));
-    }
+      return group({ iconName: CLEAN[kind].icon, title: CLEAN[kind].title, note: CLEAN[kind].note, size: size ? bytes(size) : String(list.length), items: list, ticked: list[0].ticked, chosen, onchange, row });
+    });
+    if (section === "safe") nodes.push(el("div", { className: "section" }, el("h2", {}, text), el("span", { className: "dim" }, bytes(sum(mine)))), ...cards);
+    else nodes.push(el("details", {}, el("summary", {}, el("span", { className: "grow" }, text), el("span", { className: "dim size" }, bytes(sum(mine)))), ...cards));
   }
+  // With nothing safe to remove, the rest is the answer, so it is not hidden.
+  if (!items.some((i) => CLEAN[i.kind].section === "safe")) nodes.find((n) => n.tagName === "DETAILS").open = true;
   show(
     title(`${bytes(sum(items))} found`, place ?? (copies || status.complete ? null : `Still looking through your ${DEVICE}. Check again in 2 minutes for more.`)),
     ...nodes,

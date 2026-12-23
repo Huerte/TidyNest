@@ -20,9 +20,9 @@ TidyNest shows the reason. Most often a file with the same name is already in th
 
 They are close, not exact. Windows counts some files in more than one place, and files that are only in OneDrive may be counted.
 
-### A file is missing in Find
+### A file is missing in search
 
-Click the round arrow on the Find page and wait until it is done.
+On Windows, close TidyNest and open it again: it looks through your drives when it starts, if it has not done so in the last hour. On a phone, leave the **Files** page and come back.
 
 ### Android: the lists are empty
 

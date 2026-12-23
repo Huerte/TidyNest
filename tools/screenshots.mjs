@@ -149,9 +149,10 @@ const open = async ({ theme = "dark", size = "16", width = 1040, height = 680, s
 /** How each picture's screen is reached, on either device. */
 const SCREENS = {
   home: async () => {},
-  tidy: async () => { await click("nav button", "Tidy"); await sleep(200); await click("#tidy .menu button", "Downloads"); },
-  clean: async (phone) => { await click("nav button", "Clean"); await sleep(200); await click("#clean .menu button", phone ? "My phone" : "My PC"); },
-  find: async () => { await click("nav button", "Find"); await run(`box.value = "beach"; box.oninput()`); },
+  tidy: async () => { await click("#home .tiles button", "Sort a folder"); await sleep(200); await click("#tidy .menu button", "Downloads"); },
+  clean: async (phone) => { await click("nav button", "Clean"); await sleep(200); await click("#clean .menu button", "Junk files"); },
+  files: async () => click("nav button", "Files"),
+  find: async () => { await click("nav button", "Files"); await run(`box.value = "beach"; box.oninput()`); await sleep(300); },
   zip: async () => run(`document.querySelector('[data-go="zip"]').click()`),
   settings: async () => run(`document.querySelector('[data-go="settings"]').click()`),
 };
@@ -213,7 +214,7 @@ await send("Page.enable");
 await pair("home", "dark");
 await compose("hero", "dark", hero);
 await compose("home", "dark", feature);
-for (const name of ["tidy", "find", "clean", "zip", "settings"]) {
+for (const name of ["tidy", "files", "find", "clean", "zip", "settings"]) {
   await pair(name, "dark");
   await compose(name, "dark", feature);
 }

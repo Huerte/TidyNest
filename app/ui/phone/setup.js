@@ -30,13 +30,12 @@ await new Promise((done) => {
 });
 
 /** Called by main.js once the shared page is wired up. */
-export function run({ start, working, inside, on }) {
+export function run({ start, working, inside, on, inner }) {
   $("bin").addEventListener("enter", showBin);
   document.documentElement.classList.add("phone");
   for (const node of document.querySelectorAll("[data-device]")) node.textContent = node.dataset.device;
   for (const node of document.querySelectorAll(".desktop")) node.remove();
   $("show-bin").onclick = openBin;
-  $("box").placeholder = "Type a name";
   // The phone's back button, asked by MainActivity.kt: one step at a time.
   // Close what is on top, then leave a page's inner screen, then go to the page before.
   window.goBack = () => {
@@ -47,6 +46,7 @@ export function run({ start, working, inside, on }) {
       return true;
     }
     const page = here();
+    if (inner[page]?.()) return true;
     if (page === "home") return false;
     if (start[page] && !working(page) && $(`${page}-body`).firstChild && !inside(page, ".menu")) start[page]();
     else back();

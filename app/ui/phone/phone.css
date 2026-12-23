@@ -1,11 +1,11 @@
 /* Loaded on a phone only, by setup.js, after style.css. */
 html.phone .legend .more { justify-self: stretch; }
 /* ---------- Choosing files on a phone ---------- */
-#picker { width: min(32rem, 94vw); height: 85vh; padding: 1rem; }
+#picker { width: min(32rem, 94vw); height: 72vh; height: 72dvh; padding: 1rem; overflow: hidden; }
 #picker[open] { display: flex; flex-direction: column; }
 #picker .list { flex: 1; overflow-y: auto; }
 #picker .row { width: 100%; min-height: 3rem; text-align: left; }
-#picker .buttons { margin-top: .8rem; }
+#picker .buttons { margin-top: .5rem; padding: .3rem 0 0; }
 /* A phone keeps four tabs at the bottom; the coffee cup and Settings sit in Home's corner. */
 html.phone #home { position: relative; }
 html.phone .corner { display: flex; position: absolute; top: .5rem; right: .25rem; }
@@ -23,12 +23,12 @@ html.phone .row, html.phone .legend button { min-height: 3rem; }
 html.phone .foot { bottom: -1.5rem; margin-bottom: -1.5rem; flex-wrap: wrap; }
 html.phone .split { grid-template-columns: 1fr; }
 html.phone .group .list { padding-left: 0; }
-html.phone #status { margin-left: 0; }
-html.phone .filters { display: grid; grid-template-columns: 1fr auto; gap: .6rem; }
-html.phone .filters label { grid-column: 1 / -1; display: grid; grid-template-columns: 5rem 1fr; }
+html.phone .icon-button { min-width: 2.75rem; min-height: 2.75rem; align-items: center; justify-content: center; }
+html.phone .tiles { grid-template-columns: 1fr 1fr; }
+html.phone .item { -webkit-user-select: none; user-select: none; }
 html.phone .empty { padding-inline: 0; }
 /* With the keyboard up there is room for the box and the results, not much else. */
-html.phone.keyboard nav, html.phone.keyboard #find :is(h1, .chips, .filters) { display: none; }
+html.phone.keyboard nav, html.phone.keyboard #files :is(.head, .tools) { display: none; }
 /* One left edge for everything, and the button where the thumb is. */
 #access { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; gap: 1rem; padding: 2.5rem 1.5rem 1.5rem; overflow-y: auto; background: var(--bg); }
 #access img { width: 3.5rem; height: 3.5rem; }

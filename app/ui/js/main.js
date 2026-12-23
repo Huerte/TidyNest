@@ -1,5 +1,5 @@
 import "./look.js";
-import "./find.js";
+import * as files from "./files.js";
 import "./home.js";
 import * as clean from "./clean.js";
 import * as tidy from "./tidy.js";
@@ -22,6 +22,7 @@ for (const b of document.querySelectorAll("[data-go]")) {
     // Tapping the tab you are already on starts it over.
     const again = here() === page && b.closest("nav");
     go(page);
+    if (page === "files" && again) files.reset();
     if (!start[page] || working(page)) return;
     // The list of old things was still being made: ask again.
     if (again || !$(`${page}-body`).firstChild || (page === "zip" && inside(page, ".menu ~ div > .loading"))) start[page]();
@@ -31,7 +32,10 @@ for (const b of document.querySelectorAll("[data-go]")) {
 for (const b of document.querySelectorAll("[data-link]")) b.addEventListener("click", () => openLink(b.dataset.link));
 window.__TAURI__.app?.getVersion().then((version) => ($("version").textContent = version));
 
-if (!android) listen("focus-search", () => go("find"));
+if (!android) listen("focus-search", () => {
+  go("files");
+  $("box").select();
+});
 const on = (page) => !$(page).hidden;
 listen("tauri://drag-enter", ({ payload }) => {
   const paths = payload?.paths ?? [];
@@ -56,5 +60,5 @@ listen("tauri://drag-drop", ({ payload }) => {
 clean.choose();
 go("home");
 
-phone?.run({ start, working, inside, on });
+phone?.run({ start, working, inside, on, inner: { files: files.back } });
 document.documentElement.classList.remove("starting");

@@ -38,7 +38,7 @@ const ICONS = {
   home: 0xe80f, sort: 0xe8cb, folder: 0xe8b7, search: 0xe721, broom: 0xea99, settings: 0xe713, next: 0xe76c, clock: 0xe823,
   refresh: 0xe72c, picture: 0xeb9f, video: 0xe714, music: 0xe8d6, document: 0xe8a5, archive: 0xf012, unzip: 0xe838, shrink: 0xe73f,
   app: 0xe71d, other: 0xe712, system: 0xe7f8, globe: 0xe774, alert: 0xe7ba, download: 0xe896, code: 0xe943, copy: 0xe8c8,
-  heavy: 0xeda2, bin: 0xe74d, check: 0xe73e, undo: 0xe7a7, menu: 0xe700, down: 0xe70d, open: 0xe8a7, question: 0xe897, stay: 0xe72e, back: 0xe72b,
+  heavy: 0xeda2, bin: 0xe74d, list: 0xe8fd, grid: 0xf0e2, share: 0xe72d, rename: 0xe8ac, move: 0xe8de, check: 0xe73e, undo: 0xe7a7, menu: 0xe700, down: 0xe70d, open: 0xe8a7, question: 0xe897, stay: 0xe72e, back: 0xe72b,
 };
 
 const DRAWN = {"coffee":"M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4zM6 1v3M10 1v3M14 1v3","github":"M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"};

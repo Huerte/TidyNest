@@ -6,7 +6,10 @@
   "app": {
     "withGlobalTauri": true,
     "windows": [{ "label": "main", "title": "TidyNest", "width": 1000, "height": 740, "minWidth": 620, "minHeight": 480 }],
-    "security": { "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost" }
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data: asset: http://asset.localhost",
+      "assetProtocol": { "enable": true, "scope": ["$HOME/**"] }
+    }
   },
   "bundle": {
     "active": true,
